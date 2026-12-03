@@ -7,6 +7,7 @@ import '../../services/health_service.dart';
 import '../ff_icons.dart';
 import '../theme.dart';
 import '../widgets.dart';
+import 'onboarding.dart';
 import 'settings_screen.dart';
 import 'share_card.dart';
 import 'vitals_screen.dart';
@@ -155,6 +156,7 @@ class TodayScreen extends StatelessWidget {
               ],
             ),
             if (showHcBanner) ...[const SizedBox(height: 12), const _HcBanner()],
+            if (!s.profileDone && !s.profileCardDismissed) ...[const SizedBox(height: 12), const _ProfileCard()],
             const SizedBox(height: 14),
             _Hero(steps: t.steps, goal: s.stepGoal, progress: stepP, source: t.stepsSource),
             const SizedBox(height: 12),
@@ -501,6 +503,41 @@ class _HcBanner extends StatelessWidget {
             ),
           ),
           if (!unavailable) Icon(Icons.arrow_forward_rounded, color: c.onVolt),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProfileCard extends StatelessWidget {
+  const _ProfileCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.ff;
+    return SlashCard(
+      accent: c.blaze,
+      onTap: () => showProfileSheet(context),
+      padding: const EdgeInsets.fromLTRB(16, 12, 4, 12),
+      child: Row(
+        children: [
+          FFIcon(FF.target, size: 28, color: c.blaze),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('FINISH YOUR PROFILE', style: FFText.label(15, color: c.text)),
+                Text('Add your weight and age for accurate calories and heart zones.',
+                    style: FFText.body(13, color: c.muted)),
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: 'Not now',
+            onPressed: () => Settings.I.profileCardDismissed = true,
+            icon: Icon(Icons.close_rounded, color: c.muted, size: 20),
+          ),
         ],
       ),
     );

@@ -91,15 +91,32 @@ class Settings extends ChangeNotifier {
   set name(String v) => _set('name', v.trim());
 
   int get age => _p.getInt('age') ?? 30;
-  set age(int v) => _set('age', v.clamp(10, 100));
+  set age(int v) {
+    _p.setBool('profileDone', true);
+    _set('age', v.clamp(10, 100));
+  }
 
   double get weightKg => _p.getDouble('weightKg') ?? 70;
-  set weightKg(double v) => _set('weightKg', v.clamp(25.0, 300.0));
+  set weightKg(double v) {
+    _p.setBool('profileDone', true);
+    _set('weightKg', v.clamp(25.0, 300.0));
+  }
 
   bool get metric => _p.getBool('metric') ?? true;
   set metric(bool v) => _set('metric', v);
 
   int get maxHr => 220 - age;
+
+  /// True once the user has filled in name/age/weight (or closed the reminder card).
+  bool get profileDone => _p.getBool('profileDone') ?? false;
+  set profileDone(bool v) => _set('profileDone', v);
+
+  bool get profileCardDismissed => _p.getBool('profileCardDismissed') ?? false;
+  set profileCardDismissed(bool v) => _set('profileCardDismissed', v);
+
+  /// The phone step counter permission is asked once, the first time Today opens.
+  bool get askedMotion => _p.getBool('askedMotion') ?? false;
+  set askedMotion(bool v) => _set('askedMotion', v);
 
   // ---- Goals ----
   int get stepGoal => _p.getInt('stepGoal') ?? 10000;

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../../core/settings.dart';
 import '../../services/app_state.dart';
@@ -32,6 +33,16 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     AppState.I.addListener(_onState);
     AppState.I.start();
+    _askMotionOnce();
+  }
+
+  /// The phone step counter needs one permission. Ask the first time Today opens.
+  Future<void> _askMotionOnce() async {
+    final s = Settings.I;
+    if (s.askedMotion) return;
+    s.askedMotion = true;
+    final r = await Permission.activityRecognition.request();
+    if (r.isGranted) AppState.I.refresh();
   }
 
   @override
