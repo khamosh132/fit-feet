@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Used by name from Dart (notifications), so release builds must not strip it. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_fitfeet,@drawable/ic_launcher_monochrome" />

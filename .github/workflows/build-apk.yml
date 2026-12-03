@@ -1,0 +1,57 @@
+name: Build APK
+
+# Manual only: builds never start automatically on push.
+# Run it from the Actions tab > Build APK > Run workflow.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Load signing key from repository secrets
+        id: key
+        env:
+          KEYSTORE_B64: ${{ secrets.FITFEET_KEYSTORE_BASE64 }}
+          KEY_PROPS: ${{ secrets.FITFEET_KEY_PROPERTIES }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEY_PROPS" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > android/app/fitfeet-release.jks
+            printf '%s\n' "$KEY_PROPS" > android/key.properties
+            echo "suffix=" >> "$GITHUB_OUTPUT"
+          else
+            echo "suffix=-TEMP-KEY" >> "$GITHUB_OUTPUT"
+            echo "::warning::No signing key secrets found. This APK uses a temporary key and will not install as an update."
+          fi
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Build APK (arm64 only)
+        run: flutter build apk --release --target-platform android-arm64
+
+      - name: Name APK with version and build number
+        id: name
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//')
+          NAME="fit-feet-v${VERSION%%+*}-build${VERSION##*+}-arm64${{ steps.key.outputs.suffix }}"
+          mkdir -p out
+          cp build/app/outputs/flutter-apk/app-release.apk "out/${NAME}.apk"
+          echo "name=${NAME}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.name.outputs.name }}
+          path: out/*.apk

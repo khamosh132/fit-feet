@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fit Feet app icon: lime footprint with orange speed lines. Source: design/app_icon.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="4" android:translateY="2">
+        <path android:fillColor="#FF4D1A" android:pathData="M28.2,49.5 H42.2 L37.8,54.5 H23.8 Z M22.2,58.5 H39.2 L34.8,63.5 H17.8 Z M27.2,67.5 H40.2 L35.8,72.5 H22.8 Z"/>
+        <group android:rotation="16" android:pivotX="54" android:pivotY="60">
+            <path android:fillColor="#C6FF00" android:pathData="M47,50 C46.5,44 52,40.5 58.5,41.5 C65.5,42.5 68.5,49 66.5,57 C64.6,64.5 62.4,68.5 63.2,75 C64,82.5 59.2,87.2 53,86.5 C46.2,85.7 43.8,79.5 44.8,72.5 C45.8,65.5 47.4,58 47,50 Z M54.6,35.6 a5.6,5.6 0 1,0 11.2,0 a5.6,5.6 0 1,0 -11.2,0 Z M47.5,34.2 a4.3,4.3 0 1,0 8.6,0 a4.3,4.3 0 1,0 -8.6,0 Z M41.6,37.2 a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0 Z M37.6,42.4 a3.0,3.0 0 1,0 6.0,0 a3.0,3.0 0 1,0 -6.0,0 Z"/>
+        </group>
+    </group>
+</vector>
